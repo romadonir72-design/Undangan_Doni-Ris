@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Wedding of Doni &amp; Ris</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            DEFAULT: '#6B1D2E',
+                            light: '#8E3548',
+                            dark: '#4A101D',
+                            soft: '#F9F1F3'
+                        },
+                        cream: {
+                            DEFAULT: '#FAF6F0',
+                            dark: '#F0E8DC'
+                        },
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#DFC183',
+                            dark: '#9E7B38'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+                        display: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #2A0A12;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Mobile-first app container centered on desktop */
+        .app-shell {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #FAF6F0;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow-x: hidden;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 10px;
+        }
+        /* Spinning vinyl animation */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spin {
+            animation: spin-slow 6s linear infinite;
+        }
+        .vinyl-paused {
+            animation-play-state: paused;
+        }
+        /* Equalizer bars */
+        @keyframes eq-bar {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-active .bar-1 { animation: eq-bar 0.8s ease-in-out infinite; }
+        .eq-active .bar-2 { animation: eq-bar 0.6s ease-in-out infinite 0.2s; }
+        .eq-active .bar-3 { animation: eq-bar 0.9s ease-in-out infinite 0.1s; }
+        /* Fade in reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Cover transition */
+        #cover-overlay {
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+        }
+        #cover-overlay.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        /* Floating petals */
+        .petal {
+            position: fixed;
+            background: radial-gradient(circle at 30% 30%, #DFC183, #C5A059);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 40;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.4; }
+            85% { opacity: 0.4; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="text-stone-800 antialiased">
+
+    <div class="app-shell pb-24">
+        <!-- ======================== -->
+        <!-- 1. COVER / PEMBUKA FULLSCREEN -->
+        <!-- ======================== -->
+        <div id="cover-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-between max-w-[480px] mx-auto bg-burgundy-dark text-cream overflow-hidden">
+            <!-- Background Image with Gradient Overlay -->
+            <img src="545344.jpg" alt="Doni &amp; Ris" class="absolute inset-0 w-full h-full object-cover opacity-55 scale-105" onerror="this.src='https://placehold.co/600x900/4A101D/DFC183?text=Doni+%26+Ris'">
+            <div class="absolute inset-0 bg-gradient-to-b from-burgundy-dark/70 via-burgundy-dark/30 to-burgundy-dark/95"></div>
+
+            <!-- Top Title -->
+            <div class="relative z-10 text-center pt-12 px-6">
+                <p class="text-[11px] uppercase tracking-[0.35em] text-gold-light mb-2 font-medium">The Wedding Of</p>
+                <div class="w-12 h-[1px] bg-gold/60 mx-auto"></div>
+            </div>
+
+            <!-- Center Couple Name -->
+            <div class="relative z-10 text-center px-6 my-auto">
+                <h1 class="font-display text-5xl font-semibold tracking-wide text-white drop-shadow-md leading-tight">
+                    Doni <span class="font-serif italic text-gold-light text-4xl">&amp;</span> Ris
+                </h1>
+                <p class="mt-3 text-sm tracking-[0.2em] text-cream/90 uppercase font-light">
+                    30 – 31 Agustus 2027
+                </p>
+            </div>
+
+            <!-- Bottom Guest Card & Open Button -->
+            <div class="relative z-10 w-full px-6 pb-12 text-center">
+                <div class="bg-black/30 backdrop-blur-md border border-gold/30 rounded-2xl p-5 mb-5">
+                    <p class="text-xs text-cream/80 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                    <h2 id="guest-name" class="font-serif text-2xl font-semibold text-gold-light tracking-wide">Tamu Undangan</h2>
+                    <p class="text-[11px] text-cream/60 mt-1 italic">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
+                </div>
+                <button onclick="openInvitation()" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-burgundy-dark font-semibold text-sm tracking-wider uppercase shadow-lg shadow-black/40 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2.5">
+                    <i class="fa-regular fa-envelope-open text-base"></i>
+                    <span>Buka Undangan</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ======================== -->
+        <!-- 2. SECTION: HOME / HERO -->
+        <!-- ======================== -->
+        <section id="home" class="relative min-h-[85vh] flex flex-col justify-end text-center text-white overflow-hidden rounded-b-[2.5rem] shadow-xl">
+            <img src="532988.jpg" alt="Doni &amp; Ris" class="absolute inset-0 w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/6B1D2E/FAF6F0?text=Doni+%26+Ris'">
+            <div class="absolute inset-0 bg-gradient-to-t from-burgundy-dark via-burgundy-dark/40 to-transparent"></div>
+
+            <div class="relative z-10 px-6 pb-12 pt-32">
+                <p class="text-xs uppercase tracking-[0.35em] text-gold-light mb-2">Save The Date</p>
+                <h2 class="font-display text-5xl font-bold tracking-wide mb-2">
+                    Doni <span class="font-serif italic text-gold-light">&amp;</span> Ris
+                </h2>
+                <p class="text-sm text-cream/90 tracking-widest uppercase mb-6">
+                    Senin – Selasa, 30 – 31 Agustus 2027
+                </p>
+
+                <!-- Countdown Timer -->
+                <div class="grid grid-cols-4 gap-2.5 max-w-xs mx-auto bg-black/35 backdrop-blur-md border border-gold/30 rounded-2xl p-3.5 shadow-lg">
+                    <div>
+                        <div id="cd-days" class="font-display text-2xl font-bold text-gold-light">00</div>
+                        <div class="text-[10px] uppercase tracking-wider text-cream/80">Hari</div>
+                    </div>
+                    <div>
+                        <div id="cd-hours" class="font-display text-2xl font-bold text-gold-light">00</div>
+                        <div class="text-[10px] uppercase tracking-wider text-cream/80">Jam</div>
+                    </div>
+                    <div>
+                        <div id="cd-mins" class="font-display text-2xl font-bold text-gold-light">00</div>
+                        <div class="text-[10px] uppercase tracking-wider text-cream/80">Menit</div>
+                    </div>
+                    <div>
+                        <div id="cd-secs" class="font-display text-2xl font-bold text-gold-light">00</div>
+                        <div class="text-[10px] uppercase tracking-wider text-cream/80">Detik</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== -->
+        <!-- 3. AYAT SUCI AL-QUR'AN -->
+        <!-- ======================== -->
+        <section class="px-6 py-12 text-center reveal">
+            <div class="bg-white/80 border border-gold/25 rounded-3xl p-7 shadow-sm relative overflow-hidden">
+                <div class="w-10 h-10 mx-auto mb-4 rounded-full bg-burgundy-soft flex items-center justify-center text-burgundy">
+                    <i class="fa-solid fa-leaf text-sm"></i>
+                </div>
+                <p class="font-serif text-xl italic text-burgundy-dark leading-relaxed mb-4">
+                    “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”
+                </p>
+                <div class="w-16 h-[1px] bg-gold mx-auto mb-2"></div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">QS. Ar-Rum : 21</p>
+            </div>
+        </section>
+
+        <!-- ======================== -->
+        <!-- 4. SECTION: MEMPELAI -->
+        <!-- ======================== -->
+        <section id="mempelai" class="px-6 py-10 text-center reveal">
+            <p class="text-[11px] uppercase tracking-[0.3em] text-gold-dark font-semibold mb-1">Assalamu’alaikum Wr. Wb.</p>
+            <h2 class="font-display text-3xl text-burgundy font-bold mb-3">Mempelai</h2>
+            <p class="text-xs text-stone-600 leading-relaxed max-w-sm mx-auto mb-8">
+                Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+            </p>
+
+            <!-- Groom Card -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-gold/20 mb-5 relative overflow-hidden">
+                <div class="w-32 h-32 mx-auto rounded-full p-1 bg-gradient-to-tr from-gold-dark via-gold to-gold-light mb-4 shadow-md">
+                    <img src="542104.jpg" alt="Moch. Riski Romadoni" class="w-full h-full object-cover object-top rounded-full" onerror="this.src='https://placehold.co/300x300/6B1D2E/FAF6F0?text=Doni'">
+                </div>
+                <h3 class="font-display text-2xl font-bold text-burgundy">Moch. Riski Romadoni</h3>
+                <p class="text-xs text-gold-dark font-semibold uppercase tracking-widest mt-1 mb-2">Putra Tercinta Dari</p>
+                <p class="text-sm text-stone-700 font-medium">Bapak Supriadi &amp; Ibu Susilowati</p>
+            </div>
+
+            <div class="font-serif italic text-4xl text-gold my-2">&amp;</div>
+
+            <!-- Bride Card -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-gold/20 mt-2 relative overflow-hidden">
+                <div class="w-32 h-32 mx-auto rounded-full p-1 bg-gradient-to-tr from-gold-dark via-gold to-gold-light mb-4 shadow-md">
+                    <img src="545339.jpg" alt="Reza Wardatul Jannah" class="w-full h-full object-cover object-top rounded-full" onerror="this.src='https://placehold.co/300x300/6B1D2E/FAF6F0?text=Ris'">
+                </div>
+                <h3 class="font-display text-2xl font-bold text-burgundy">Reza Wardatul Jannah</h3>
+                <p class="text-xs text-gold-dark font-semibold uppercase tracking-widest mt-1 mb-2">Putri Tercinta Dari</p>
+                <p class="text-sm text-stone-700 font-medium">Bapak Amse Setiawan &amp; Ibu Kholisoh</p>
+            </div>
+        </section>
+
+        <!-- ======================== -->
+        <!-- 5. SECTION: ACARA & LOKASI -->
+        <!-- ======================== -->
+        <section id="acara" class="px-6 py-12 reveal">
+            <div class="bg-burgundy text-cream rounded-[2.5rem] p-7 shadow-xl relative overflow-hidden">
+                <div class="text-center mb-8">
+                    <p class="text-[11px] uppercase tracking-[0.3em] text-gold-light mb-1">Rangkaian Acara</p>
+                    <h2 class="font-display text-3xl font-bold text-white">Waktu &amp; Tempat</h2>
+                </div>
+
+                <!-- Akad Nikah -->
+                <div class="bg-white/10 backdrop-blur-sm border border-gold/30 rounded-2xl p-5 mb-4 text-center">
+                    <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-gold/20 flex items-center justify-center text-gold-light">
+                        <i class="fa-solid fa-ring"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gold-light mb-1">Akad Nikah</h3>
+                    <p class="text-sm font-semibold text-white">Senin, 30 Agustus 2027</p>
+                    <p class="text-xs text-cream/80 mt-1"><i class="fa-regular fa-clock mr-1"></i> Pukul 08.00 WIB – Selesai</p>
+                </div>
+
+                <!-- Resepsi -->
+                <div class="bg-white/10 backdrop-blur-sm border border-gold/30 rounded-2xl p-5 mb-6 text-center">
+                    <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-gold/20 flex items-center justify-center text-gold-light">
+                        <i class="fa-solid fa-champagne-glasses"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gold-light mb-1">Resepsi Pernikahan</h3>
+                    <p class="text-sm font-semibold text-white">Senin – Selasa, 30 – 31 Agustus 2027</p>
+                    <p class="text-xs text-cream/80 mt-1"><i class="fa-regular fa-clock mr-1"></i> Pukul 10.00 WIB – Selesai</p>
+                </div>
+
+                <!-- Lokasi -->
+                <div class="text-center border-t border-gold/20 pt-6">
+                    <p class="text-[11px] uppercase tracking-widest text-gold-light mb-1">Lokasi Acara</p>
+                    <h4 class="font-semibold text-base text-white mb-1">Kediaman Mempelai Wanita</h4>
+                    <p class="text-xs text-cream/80 leading-relaxed mb-5">
+                        Dusun Parsean, Kecamatan Dringu,<br>Kabupaten Probolinggo, Jawa Timur
+                    </p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Dusun+Parsean+Kecamatan+Dringu+Kabupaten+Probolinggo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3 px-5 rounded-full bg-gold text-burgundy-dark font-semibold text-xs uppercase tracking-wider shadow-md hover:bg-gold-light transition-all">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Buka Google Maps</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== -->
+        <!-- 6. SECTION: GALERI & PLAYLIST INTERAKTIF -->
+        <!-- ======================== -->
+        <section id="galeri" class="px-6 py-10 reveal">
+            <div class="text-center mb-6">
+                <p class="text-[11px] uppercase tracking-[0.3em] text-gold-dark font-semibold mb-1">Our Moments &amp; Soundtrack</p>
+                <h2 class="font-display text-3xl text-burgundy font-bold mb-2">Galeri Cinta</h2>
+                <p class="text-xs text-stone-600">Ketuk foto di bawah ini — setiap foto memiliki lagu romantis tersendiri yang otomatis berganti di pemutar musik.</p>
+            </div>
+
+            <!-- Active Main Photo Preview -->
+            <div class="relative rounded-3xl overflow-hidden shadow-lg bg-burgundy-dark mb-4 aspect-[4/5] group">
+                <img id="main-gallery-img" src="532988.jpg" alt="Gallery Preview" class="w-full h-full object-cover transition-all duration-700" onerror="this.src='https://placehold.co/600x750/6B1D2E/FAF6F0?text=Gallery'">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                
+                <!-- Now Playing Badge on Photo -->
+                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 text-white">
+                    <div>
+                        <p id="main-gallery-caption" class="font-serif italic text-lg text-gold-light leading-tight">Langkah Awal Menuju Selamanya</p>
+                        <p class="text-[11px] text-cream/90 mt-0.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-music text-gold-light text-[10px]"></i>
+                            <span id="main-gallery-song">Raim Laode – Dunia Yang Nanti</span>
+                        </p>
+                    </div>
+                    <button onclick="prevPhoto()" class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center hover:bg-gold hover:text-burgundy-dark transition">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button onclick="nextPhoto()" class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center hover:bg-gold hover:text-burgundy-dark transition">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thumbnail Grid (7 Uploaded Photos) -->
+            <div class="grid grid-cols-4 gap-2.5 mb-5" id="gallery-thumbs">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Interactive Playlist Card -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-gold/20">
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-burgundy">Playlist Spesial Kami</h3>
+                    <span class="text-[10px] text-stone-500">7 Lagu Terhubung</span>
+                </div>
+                <div id="playlist-container" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== -->
+        <!-- 7. SECTION: AMPLOP DIGITAL -->
+        <!-- ======================== -->
+        <section class="px-6 py-8 reveal">
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-gold/25 text-center">
+                <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-burgundy-soft flex items-center justify-center text-burgundy">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+                <h2 class="font-display text-2xl text-burgundy font-bold mb-2">Amplop Digital</h2>
+                <p class="text-xs text-stone-600 leading-relaxed mb-5">
+                    Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
+                </p>
+
+                <!-- Rekening 1 -->
+                <div class="bg-cream rounded-2xl p-4 mb-3 border border-gold/20 text-left flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-gold-dark">BANK BCA</p>
+                        <p class="font-mono text-base font-bold text-burgundy mt-0.5" id="rek-1">1234 5678 9012</p>
+                        <p class="text-[11px] text-stone-600">a.n. Moch. Riski Romadoni</p>
+                    </div>
+                    <button onclick="copyText('123456789012')" class="py-2 px-3.5 rounded-xl bg-burgundy text-cream text-[11px] font-semibold hover:bg-burgundy-light active:scale-95 transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> Salin
+                    </button>
+                </div>
+
+                <!-- Rekening 2 / E-Wallet -->
+                <div class="bg-cream rounded-2xl p-4 border border-gold/20 text-left flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-gold-dark">DANA / BANK BRI</p>
+                        <p class="font-mono text-base font-bold text-burgundy mt-0.5" id="rek-2">0812 3456 7890</p>
+                        <p class="text-[11px] text-stone-600">a.n. Reza Wardatul Jannah</p>
+                    </div>
+                    <button onclick="copyText('081234567890')" class="py-2 px-3.5 rounded-xl bg-burgundy text-cream text-[11px] font-semibold hover:bg-burgundy-light active:scale-95 transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> Salin
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== -->
+        <!-- 8. SECTION: RSVP & BUKU TAMU -->
+        <!-- ======================== -->
+        <section id="rsvp" class="px-6 py-10 reveal">
+            <div class="text-center mb-6">
+                <p class="text-[11px] uppercase tracking-[0.3em] text-gold-dark font-semibold mb-1">Wishes &amp; RSVP</p>
+                <h2 class="font-display text-3xl text-burgundy font-bold mb-2">Ucapan &amp; Doa</h2>
+                <p class="text-xs text-stone-600">Berikan ucapan serta konfirmasi kehadiran Anda.</p>
+            </div>
+
+            <!-- Form -->
+            <form id="rsvp-form" class="bg-white rounded-3xl p-5 shadow-sm border border-gold/20 mb-6 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-burgundy mb-1">Nama Lengkap</label>
+                    <input type="text" id="rsvp-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 text-sm focus:outline-none focus:border-burgundy transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-burgundy mb-1">Konfirmasi Kehadiran</label>
+                    <select id="rsvp-status" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 text-sm focus:outline-none focus:border-burgundy transition">
+                        <option value="Hadir">InsyaAllah Hadir</option>
+                        <option value="Tidak Hadir">Maaf, Berhalangan Hadir</option>
+                        <option value="Ragu-ragu">Masih Belum Pasti</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-burgundy mb-1">Ucapan &amp; Doa</label>
+                    <textarea id="rsvp-message" rows="3" required placeholder="Tuliskan doa terbaik untuk kedua mempelai..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 text-sm focus:outline-none focus:border-burgundy transition"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-full bg-burgundy text-cream font-semibold text-xs uppercase tracking-wider shadow-md hover:bg-burgundy-light active:scale-95 transition">
+                    <i class="fa-regular fa-paper-plane mr-1.5"></i> Kirim Ucapan
+                </button>
+            </form>
+
+            <!-- Wishes List -->
+            <div id="wishes-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center px-6 pt-8 pb-12 text-stone-500">
+            <p class="text-xs leading-relaxed mb-3">
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+            </p>
+            <p class="font-display text-xl text-burgundy font-bold mb-1">Doni &amp; Ris</p>
+            <p class="text-[10px] tracking-widest uppercase">D &amp; R • 30 – 31 Agustus 2027 • Probolinggo</p>
+        </footer>
+
+        <!-- ======================== -->
+        <!-- 9. FLOATING MUSIC PLAYER -->
+        <!-- ======================== -->
+        <div id="floating-player" class="fixed bottom-[4.75rem] right-3 left-3 max-w-[456px] mx-auto z-40 transition-all duration-500 translate-y-24 opacity-0 pointer-events-none">
+            <div class="bg-burgundy-dark/95 backdrop-blur-md text-cream rounded-2xl p-2.5 pr-3 shadow-2xl border border-gold/40 flex items-center gap-3">
+                <!-- Spinning Vinyl -->
+                <button onclick="toggleMusic()" class="relative w-11 h-11 shrink-0 rounded-full bg-stone-900 border-2 border-gold/70 flex items-center justify-center vinyl-spin vinyl-paused shadow-inner" id="vinyl-disc">
+                    <img id="player-thumb" src="532988.jpg" alt="Cover" class="w-5 h-5 rounded-full object-cover" onerror="this.src='https://placehold.co/100x100/C5A059/4A101D?text=♪'">
+                    <div class="absolute w-1.5 h-1.5 bg-burgundy-dark rounded-full"></div>
+                </button>
+                <!-- Song Info -->
+                <div class="flex-1 min-w-0">
+                    <p id="player-title" class="text-xs font-bold text-white truncate">Dunia Yang Nanti</p>
+                    <p id="player-artist" class="text-[10px] text-gold-light truncate">Raim Laode</p>
+                </div>
+                <!-- Equalizer Indicator -->
+                <div id="eq-indicator" class="flex items-end gap-[2px] h-4 mr-1 opacity-60">
+                    <span class="w-[2px] bg-gold-light rounded-full bar-1 h-1"></span>
+                    <span class="w-[2px] bg-gold-light rounded-full bar-2 h-2"></span>
+                    <span class="w-[2px] bg-gold-light rounded-full bar-3 h-1"></span>
+                </div>
+                <!-- Quick Spotify Link -->
+                <a id="player-spotify-link" href="https://open.spotify.com/search/Raim%20Laode%20Dunia%20Yang%20Nanti" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-white/10 hover:bg-green-600/80 flex items-center justify-center text-white text-xs transition" title="Dengarkan Asli di Spotify">
+                    <i class="fa-brands fa-spotify"></i>
+                </a>
+                <!-- Play/Pause Button -->
+                <button onclick="toggleMusic()" class="w-8 h-8 rounded-full bg-gold text-burgundy-dark flex items-center justify-center shadow hover:bg-gold-light transition">
+                    <i id="play-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ======================== -->
+        <!-- 10. BOTTOM TAB NAVIGATION -->
+        <!-- ======================== -->
+        <nav class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-white/95 backdrop-blur-md border-t border-gold/25 z-40 px-2 py-2 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+            <div class="grid grid-cols-5 text-center">
+                <a href="#home" class="nav-link flex flex-col items-center py-1 text-burgundy transition">
+                    <i class="fa-solid fa-house text-base mb-0.5"></i>
+                    <span class="text-[10px] font-medium">Home</span>
+                </a>
+                <a href="#mempelai" class="nav-link flex flex-col items-center py-1 text-stone-400 hover:text-burgundy transition">
+                    <i class="fa-solid fa-heart text-base mb-0.5"></i>
+                    <span class="text-[10px] font-medium">Mempelai</span>
+                </a>
+                <a href="#acara" class="nav-link flex flex-col items-center py-1 text-stone-400 hover:text-burgundy transition">
+                    <i class="fa-solid fa-calendar-heart fa-calendar-days text-base mb-0.5"></i>
+                    <span class="text-[10px] font-medium">Acara</span>
+                </a>
+                <a href="#galeri" class="nav-link flex flex-col items-center py-1 text-stone-400 hover:text-burgundy transition">
+                    <i class="fa-solid fa-images text-base mb-0.5"></i>
+                    <span class="text-[10px] font-medium">Galeri</span>
+                </a>
+                <a href="#rsvp" class="nav-link flex flex-col items-center py-1 text-stone-400 hover:text-burgundy transition">
+                    <i class="fa-solid fa-comment-dots text-base mb-0.5"></i>
+                    <span class="text-[10px] font-medium">Ucapan</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-burgundy-dark text-gold-light border border-gold/40 px-5 py-2.5 rounded-full text-xs font-semibold shadow-xl transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none">
+            Berhasil disalin
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DATA GALERI & PLAYLIST (7 FOTO USER)
+        // ==========================================
+        const galleryPlaylist = [
+            {
+                img: "532988.jpg",
+                caption: "Langkah Awal Menuju Selamanya",
+                title: "Dunia Yang Nanti",
+                artist: "Raim Laode",
+                // Soft chord notes (Hz) for Web Audio API acoustic melody
+                chords: [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]],
+                spotify: "https://open.spotify.com/search/Raim%20Laode%20Dunia%20Yang%20Nanti"
+            },
+            {
+                img: "545344.jpg",
+                caption: "Kasih yang Tumbuh dalam Doa",
+                title: "Komang",
+                artist: "Raim Laode",
+                chords: [[293.66, 369.99, 440.00], [246.94, 293.66, 369.99], [196.00, 246.94, 293.66], [220.00, 277.18, 329.63]],
+                spotify: "https://open.spotify.com/search/Raim%20Laode%20Komang"
+            },
+            {
+                img: "542104.jpg",
+                caption: "Di Balik Bahumu, Kutenemukan Rumah",
+                title: "Lesung Pipi",
+                artist: "Raim Laode",
+                chords: [[246.94, 311.13, 369.99], [207.65, 246.94, 311.13], [164.81, 207.65, 246.94], [185.00, 220.00, 277.18]],
+                spotify: "https://open.spotify.com/search/Raim%20Laode%20Lesung%20Pipi"
+            },
+            {
+                img: "545340.jpg",
+                caption: "Janji yang Siap Terucap Suci",
+                title: "Akad",
+                artist: "Payung Teduh",
+                chords: [[261.63, 329.63, 392.00], [246.94, 293.66, 392.00], [220.00, 261.63, 329.63], [196.00, 246.94, 293.66]],
+                spotify: "https://open.spotify.com/search/Payung%20Teduh%20Akad"
+            },
+            {
+                img: "545336.jpg",
+                caption: "Dua Hati, Satu Cincin Ikatan",
+                title: "Sampai Jadi Debu",
+                artist: "Banda Neira",
+                chords: [[196.00, 246.94, 293.66], [164.81, 196.00, 246.94], [261.63, 329.63, 392.00], [293.66, 369.99, 440.00]],
+                spotify: "https://open.spotify.com/search/Banda%20Neira%20Sampai%20Jadi%20Debu"
+            },
+            {
+                img: "542103.jpg",
+                caption: "Sempurna dalam Segala Canda",
+                title: "Sempurna",
+                artist: "Andra & The Backbone",
+                chords: [[329.63, 415.30, 493.88], [277.18, 329.63, 415.30], [220.00, 277.18, 329.63], [246.94, 311.13, 369.99]],
+                spotify: "https://open.spotify.com/search/Andra%20The%20Backbone%20Sempurna"
+            },
+            {
+                img: "545339.jpg",
+                caption: "Ikatan Suci Hingga Akhir Waktu",
+                title: "Janji Suci",
+                artist: "Yovie & Nuno",
+                chords: [[261.63, 329.63, 392.00], [174.61, 220.00, 261.63], [220.00, 261.63, 329.63], [196.00, 246.94, 293.66]],
+                spotify: "https://open.spotify.com/search/Yovie%20Nuno%20Janji%20Suci"
+            }
+        ];
+
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        let audioCtx = null;
+        let melodyInterval = null;
+        let chordStep = 0;
+
+        // ==========================================
+        // 2. WEB AUDIO API SOFT ACOUSTIC PIANO SYNTH
+        // ==========================================
+        function playSoftChord(freqs) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            freqs.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = i === 0 ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.14);
+
+                gain.gain.setValueAtTime(0.0001, now + i * 0.14);
+                gain.gain.exponentialRampToValueAtTime(0.035, now + i * 0.14 + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 2.4);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.14);
+                osc.stop(now + i * 0.14 + 2.6);
+            });
+        }
+
+        function startSynthLoop() {
+            stopSynthLoop();
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const track = galleryPlaylist[currentTrackIndex];
+            playSoftChord(track.chords[chordStep % track.chords.length]);
+            chordStep++;
+
+            melodyInterval = setInterval(() => {
+                if (!isPlaying) return;
+                const currentTrack = galleryPlaylist[currentTrackIndex];
+                playSoftChord(currentTrack.chords[chordStep % currentTrack.chords.length]);
+                chordStep++;
+            }, 2600);
+        }
+
+        function stopSynthLoop() {
+            if (melodyInterval) {
+                clearInterval(melodyInterval);
+                melodyInterval = null;
+            }
+        }
+
+        function updatePlayerUI() {
+            const track = galleryPlaylist[currentTrackIndex];
+            document.getElementById('player-title').textContent = track.title;
+            document.getElementById('player-artist').textContent = track.artist;
+            document.getElementById('player-thumb').src = track.img;
+            document.getElementById('player-spotify-link').href = track.spotify;
+
+            const vinyl = document.getElementById('vinyl-disc');
+            const eq = document.getElementById('eq-indicator');
+            const icon = document.getElementById('play-icon');
+
+            if (isPlaying) {
+                vinyl.classList.remove('vinyl-paused');
+                eq.classList.add('eq-active');
+                icon.classList.remove('fa-play', 'ml-0.5');
+                icon.classList.add('fa-pause');
+            } else {
+                vinyl.classList.add('vinyl-paused');
+                eq.classList.remove('eq-active');
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-play', 'ml-0.5');
+            }
+        }
+
+        function toggleMusic() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                startSynthLoop();
+            } else {
+                stopSynthLoop();
+            }
+            updatePlayerUI();
+        }
+
+        // ==========================================
+        // 3. RENDER GALLERY & PLAYLIST
+        // ==========================================
+        function selectPhoto(index, autoPlay = true) {
+            currentTrackIndex = index;
+            const track = galleryPlaylist[index];
+
+            // Update Main Gallery Photo
+            const mainImg = document.getElementById('main-gallery-img');
+            mainImg.style.opacity = '0.4';
+            setTimeout(() => {
+                mainImg.src = track.img;
+                mainImg.style.opacity = '1';
+            }, 200);
+
+            document.getElementById('main-gallery-caption').textContent = track.caption;
+            document.getElementById('main-gallery-song').textContent = `${track.artist} – ${track.title}`;
+
+            // Re-render thumbnails & playlist highlight
+            renderGalleryAndPlaylist();
+
+            if (autoPlay) {
+                isPlaying = true;
+                chordStep = 0;
+                startSynthLoop();
+            }
+            updatePlayerUI();
+        }
+
+        function prevPhoto() {
+            const newIndex = (currentTrackIndex - 1 + galleryPlaylist.length) % galleryPlaylist.length;
+            selectPhoto(newIndex, true);
+        }
+
+        function nextPhoto() {
+            const newIndex = (currentTrackIndex + 1) % galleryPlaylist.length;
+            selectPhoto(newIndex, true);
+        }
+
+        function renderGalleryAndPlaylist() {
+            const thumbsContainer = document.getElementById('gallery-thumbs');
+            const playlistContainer = document.getElementById('playlist-container');
+            
+            thumbsContainer.innerHTML = galleryPlaylist.map((item, idx) => `
+                <button onclick="selectPhoto(${idx}, true)" class="relative aspect-square rounded-xl overflow-hidden border-2 transition-all ${idx === currentTrackIndex ? 'border-burgundy scale-95 shadow-md ring-2 ring-gold/50' : 'border-transparent opacity-75 hover:opacity-100'}">
+                    <img src="${item.img}" alt="Foto ${idx+1}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/150x150/6B1D2E/FAF6F0?text=${idx+1}'">
+                    ${idx === currentTrackIndex ? '<div class="absolute inset-0 bg-burgundy/25 flex items-center justify-center"><i class="fa-solid fa-music text-white text-xs drop-shadow"></i></div>' : ''}
+                </button>
+            `).join('');
+
+            playlistContainer.innerHTML = galleryPlaylist.map((item, idx) => `
+                <div onclick="selectPhoto(${idx}, true)" class="flex items-center gap-3 p-2 rounded-xl cursor-pointer transition ${idx === currentTrackIndex ? 'bg-burgundy-soft border border-gold/40' : 'hover:bg-cream'}">
+                    <img src="${item.img}" alt="${item.title}" class="w-10 h-10 rounded-lg object-cover shrink-0" onerror="this.src='https://placehold.co/80x80/6B1D2E/FAF6F0?text=♪'">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-bold ${idx === currentTrackIndex ? 'text-burgundy' : 'text-stone-800'} truncate">${item.title}</p>
+                        <p class="text-[10px] text-stone-500 truncate">${item.artist}</p>
+                    </div>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${idx === currentTrackIndex ? 'bg-burgundy text-gold-light' : 'text-stone-400'}">
+                        ${idx === currentTrackIndex ? 'Playing' : '0' + (idx + 1)}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 4. OPEN INVITATION & GUEST URL PARAM
+        // ==========================================
+        function openInvitation() {
+            document.getElementById('cover-overlay').classList.add('opened');
+            const player = document.getElementById('floating-player');
+            player.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            
+            // Auto start music on open
+            isPlaying = true;
+            startSynthLoop();
+            updatePlayerUI();
+            createPetals();
+        }
+
+        function loadGuestName() {
+            const params = new URLSearchParams(window.location.search);
+            const to = params.get('to');
+            if (to) {
+                document.getElementById('guest-name').textContent = to;
+                document.getElementById('rsvp-name').value = to;
+            }
+        }
+
+        // ==========================================
+        // 5. COUNTDOWN TIMER (30 AGUSTUS 2027)
+        // ==========================================
+        function updateCountdown() {
+            const targetDate = new Date("August 30, 2027 08:00:00 GMT+0700").getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+            }
+        }
+
+        // ==========================================
+        // 6. COPY TO CLIPBOARD & TOAST
+        // ==========================================
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2500);
+        }
+
+        function copyText(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast("Nomor rekening berhasil disalin!");
+        }
+
+        // ==========================================
+        // 7. RSVP & WISHES (LOCAL STORAGE)
+        // ==========================================
+        const defaultWishes = [
+            { name: "Ahmad Fauzi", status: "Hadir", message: "Selamat menempuh hidup baru Doni & Ris! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Aamiin." },
+            { name: "Siti Nurhaliza", status: "Hadir", message: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fii khair. Bahagia selalu ya!" }
+        ];
+
+        function loadWishes() {
+            const saved = JSON.parse(localStorage.getItem('wedding_wishes_rr')) || defaultWishes;
+            const list = document.getElementById('wishes-list');
+            list.innerHTML = saved.map(w => `
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gold/15">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <h4 class="font-semibold text-sm text-burgundy">${w.name}</h4>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${w.status === 'Hadir' ? 'bg-green-100 text-green-700' : 'bg-stone-100 text-stone-600'}">${w.status}</span>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed">${w.message}</p>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            const status = document.getElementById('rsvp-status').value;
+            const message = document.getElementById('rsvp-message').value.trim();
+            if (!name || !message) return;
+
+            const saved = JSON.parse(localStorage.getItem('wedding_wishes_rr')) || defaultWishes;
+            saved.unshift({ name, status, message });
+            localStorage.setItem('wedding_wishes_rr', JSON.stringify(saved));
+
+            document.getElementById('rsvp-message').value = '';
+            loadWishes();
+            showToast("Terima kasih atas ucapan & doanya!");
+        });
+
+        // ==========================================
+        // 8. SCROLL REVEAL & FLOATING PETALS
+        // ==========================================
+        function initReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        function createPetals() {
+            for (let i = 0; i < 8; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.width = `${Math.random() * 8 + 6}px`;
+                petal.style.height = `${Math.random() * 8 + 6}px`;
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.animationDuration = `${Math.random() * 6 + 7}s`;
+                petal.style.animationDelay = `${Math.random() * 5}s`;
+                document.body.appendChild(petal);
+            }
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            loadGuestName();
+            renderGalleryAndPlaylist();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            loadWishes();
+            initReveal();
+        };
+    </script>
+</body>
+</html>
